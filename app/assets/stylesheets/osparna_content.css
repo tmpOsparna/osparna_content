@@ -1,0 +1,14 @@
+/* Content format, shared by DoAyni, Oluwadi and Osparna. Layout of a post body is the same on
+   every site; each site sets these variables (colors, fonts) and nothing else.
+   --oc-text, --oc-muted, --oc-link, --oc-rule, --oc-surface, --oc-font-body, --oc-font-head */
+.piece-body, .blog-post-body, .post-body { font-family: var(--oc-font-body, inherit); color: var(--oc-text, inherit); }
+.piece-body p, .blog-post-body p, .post-body p { margin: 0 0 1.2em; line-height: 1.7; }
+.piece-body h2, .blog-post-body h2, .post-body h2 { font-family: var(--oc-font-head, inherit); margin: 1.8em 0 .6em; }
+.piece-body h3, .blog-post-body h3, .post-body h3 { font-family: var(--oc-font-head, inherit); margin: 1.4em 0 .5em; }
+.piece-body a, .blog-post-body a, .post-body a { color: var(--oc-link, inherit); }
+.piece-body ul, .piece-body ol { margin: 0 0 1.2em 1.4em; }
+.piece-body table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; margin: 0 0 1.4em; }
+.piece-body th, .piece-body td { border: 1px solid var(--oc-rule, #ccc); padding: .4em .6em; text-align: left; vertical-align: top; }
+.piece-body th { background: var(--oc-surface, transparent); }
+.piece-body iframe { max-width: 100%; }
+.piece-body sup.cite a { text-decoration: none; }
