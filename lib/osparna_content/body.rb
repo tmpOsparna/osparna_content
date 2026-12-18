@@ -17,6 +17,18 @@ module OsparnaContent
       Citations.link(html)
     end
 
+    # Reviewers' introductions are the first paragraphs of the body, class "reviewer-intro",
+    # in italics with the reviewer's name at the end. Every site shows it right after the title and
+    # before the cover image, so it is split off here, once, for all of them.
+    INTRO = %r{\A\s*((?:<p\b[^>]*\bclass="[^"]*\breviewer-intro\b[^"]*"[^>]*>.*?</p>\s*)+)}mi
+
+    # [intro_html_or_nil, rest_of_body]
+    def split_intro(body)
+      b = body.to_s
+      m = INTRO.match(b)
+      m ? [m[1].strip, m.post_match] : [nil, b]
+    end
+
     def paragraphs(text)
       text.strip.split(/\n{2,}/).map { |blk| "<p>#{ERB::Util.html_escape(blk.strip).gsub("\n", "<br>")}</p>" }.join("\n\n")
     end

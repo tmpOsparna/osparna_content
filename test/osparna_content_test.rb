@@ -79,3 +79,41 @@ class OsparnaContentTest < Minitest::Test
     assert_equal "y", C.field(obj, :author)
   end
 end
+
+class OsparnaContentIntroTest < Minitest::Test
+  INTRO = '<p class="reviewer-intro"><em>Why it matters.</em> <strong>&mdash; A Reviewer</strong></p>'
+
+  def test_split_intro_takes_the_leading_reviewer_paragraph
+    intro, rest = OsparnaContent::Body.split_intro("#{INTRO}\n<p>Body.</p>")
+    assert_equal INTRO, intro
+    assert_equal "<p>Body.</p>", rest
+  end
+
+  def test_no_intro_leaves_the_body_alone
+    intro, rest = OsparnaContent::Body.split_intro("<p>Body.</p>")
+    assert_nil intro
+    assert_equal "<p>Body.</p>", rest
+  end
+
+  def test_an_intro_later_in_the_body_is_not_moved
+    body = "<p>First.</p>\n#{INTRO}"
+    assert_nil OsparnaContent::Body.split_intro(body).first
+  end
+
+  def test_helper_splits_intro_and_body
+    h = Object.new.extend(OsparnaContent::Helper)
+    src = "#{INTRO}\n<p>Body.</p>"
+    assert_includes h.osparna_intro(src), "A Reviewer"
+    refute_includes h.osparna_body(src, intro: false), "reviewer-intro"
+    assert_includes h.osparna_body(src), "reviewer-intro"
+    assert_equal "", h.osparna_intro("<p>Body.</p>")
+  end
+
+  def test_two_introductions_are_both_taken
+    two = INTRO + "\n" + INTRO.sub("A Reviewer", "B Reviewer")
+    intro, rest = OsparnaContent::Body.split_intro(two + "\n<p>Body.</p>")
+    assert_includes intro, "A Reviewer"
+    assert_includes intro, "B Reviewer"
+    assert_equal "<p>Body.</p>", rest
+  end
+end
